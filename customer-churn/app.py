@@ -21,10 +21,20 @@ sns.set_palette("husl")
 def load_model():
     """Charge le modèle et les artefacts"""
     try:
-        model = joblib.load("churn_model.pkl")
-        scaler = joblib.load("scaler.pkl")
-        features = joblib.load("features.pkl")
-        metrics = joblib.load("metrics.pkl")
+        model = joblib.load("customer-churn/churn_model.pkl")
+        scaler = joblib.load("customer-churn/scaler.pkl")
+        features = joblib.load("customer-churn/features.pkl")
+        metrics = joblib.load("customer-churn/metrics.pkl")
+        return model, scaler, features, metrics
+    except Exception as e:
+        st.error(f"❌ Erreur chargement: {e}")
+        st.stop()
+    """Charge le modèle et les artefacts"""
+    try:
+        model = joblib.load("customer-churn/churn_model.pkl")
+        scaler = joblib.load("customer-churn/scaler.pkl")
+        features = joblib.load("customer-churn/features.pkl")
+        metrics = joblib.load("customer-churn/metrics.pkl")
         return model, scaler, features, metrics
     except:
         st.error("❌ Modèle non trouvé ! Exécutez d'abord train_model.py")
@@ -34,10 +44,6 @@ def load_model():
 model, scaler, features, metrics = load_model()
 
 # ========================================
-# HEADER
-# ========================================
-st.title("🎯 Customer Churn Predictor PRO")
-st.markdown("**Prédiction de churn avec IA - Précision testée**")
 
 col1, col2 = st.columns([3, 1])
 with col1:
